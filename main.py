@@ -8,5 +8,21 @@ def generate_password():
     password = ""
     for i in range(length):
         password += random.choice(characters)      
-    print(password)  
-generate_password()
+    print(password)
+    copypassword(password) 
+root = tk.Tk()
+root.title("Генератор паролей")
+label = tk.Label(root,text = "")
+label.pack(pady=10)
+button = tk.Button (root,text="Сгенерировать пароль",command=lambda:generate_password())
+button.pack(pady=11)
+def copypassword(password):
+    
+    if not password:
+        return False
+    
+    root.clipboard_clear()
+    root.clipboard_append(password)
+    root.update()
+#messagebox.showwarning("неправильный пароль!")
+root.mainloop()
